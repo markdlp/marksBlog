@@ -90,6 +90,24 @@
       "problemMatcher": []
     },
     {
+      "label": "New Post",
+      "type": "shell",
+      "command": "nix",
+      "args": [
+        "run",
+        ".#new-post",
+        "--",
+        "--open",
+        "${input:postTitle}"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Build Production Site (nix build)",
       "type": "shell",
       "command": "nix",
@@ -166,6 +184,11 @@
       "args": [
         "http://localhost:1313"
       ]
+    },
+    {
+      "id": "postTitle",
+      "type": "promptString",
+      "description": "Title of the new blog post"
     }
   ]
 }
