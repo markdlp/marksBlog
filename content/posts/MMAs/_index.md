@@ -1,7 +1,7 @@
 ---
 title: "MMAs"
 date: 2024-11-15T14:03:39Z
-draft: false
+draft: true
 ---
 {{< katex >}}
 

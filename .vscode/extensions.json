@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "jnoortheen.nix-ide",
+    "budparr.language-hugo-vscode",
+    "tamasfe.even-better-toml",
+    "streetsidesoftware.code-spell-checker",
+    "davidanson.vscode-markdownlint",
+    "yzhang.markdown-all-in-one",
+    "esbenp.prettier-vscode",
+    "github.vscode-github-actions",
+    "johnpapa.vscode-peacock",
+    "bierner.emojisense"
+  ]
+}

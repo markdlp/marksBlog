@@ -1,67 +1,72 @@
-name: GitHub Pages
+name: Check & Deploy GitHub Pages
 
 on:
   push:
     branches:
       - master
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-defaults:
-  run:
-    shell: bash
+# Cancel superseded PR runs, but never cancel an in-progress Pages deployment.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build-deploy:
+  build:
+    name: Check & Build (Nix)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4 # Use v4 (latest stable)
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Setup Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@v15
         with:
-          submodules: recursive 
-          fetch-depth: 0
+          use-gha-cache: true
+          use-flakehub: false
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          # Note: The latest Hugo release right now is ~0.143.1. 
-          # Ensure 0.154.5 wasn't a typo, or builds will fail to download Hugo!
-          hugo-version: "latest" 
-          extended: true
+      - name: Run Nix flake checks (build, cSpell, internal links)
+        run: nix flake check -L
 
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v4
+      - name: Build production site
+        run: nix build -L
 
-      - name: Cache Hugo modules
-        uses: actions/cache@v4
-        with:
-          path: /tmp/hugo_cache
-          key: ${{ runner.os }}-hugo-${{ hashFiles('**/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-hugo-
+      - name: Setup GitHub Pages
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch')
+        uses: actions/configure-pages@v6
 
-      - name: Build
-        env:
-          HUGO_ENVIRONMENT: production
-          HUGO_ENV: production
+      - name: Stage static site artifact
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch')
         run: |
-          # Removed the --baseURL override so it respects your hugo.toml
-          hugo \
-            --gc \
-            --minify 
+          cp -rL result _site
+          chmod -R u+w _site
 
-      # (Validate HTML step removed because it blocks deployment)
-
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3 
-        if: ${{ github.ref == 'refs/heads/master' }}
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@v5
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: ./public
-          # CRITICAL: This stops GitHub from forgetting your custom domain on every push
-          cname: delaportas.se
+          path: ./_site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch')
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

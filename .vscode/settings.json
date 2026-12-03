@@ -1,4 +1,16 @@
 {
-    "peacock.color": "#832561",
-    "html.format.templating": true
+  "peacock.color": "#832561",
+  "html.format.templating": true,
+  "remote.portsAttributes": {
+    "1313": {
+      "label": "Hugo Dev Server",
+      "onAutoForward": "silent"
+    }
+  },
+  "search.exclude": {
+    "public": true,
+    "resources/_gen": true,
+    "result": true,
+    ".cache": true
+  }
 }

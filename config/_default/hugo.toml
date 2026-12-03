@@ -64,3 +64,6 @@ applyFilter = false
 name = 'fragmentrefs'
 type = 'fragments'
 weight = 10
+
+[security]
+  allowContent = ['^text/markdown$', '^text/html$']

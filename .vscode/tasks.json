@@ -1,56 +1,171 @@
 {
-    "version": "2.0.0",
-    "tasks": [
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Hugo: Start Server",
+      "type": "shell",
+      "command": "nix",
+      "args": [
+        "run",
+        ".#serve"
+      ],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": [
         {
-            "label": "start server",
-            "type": "shell",
-            "command": "hugo",
-            "args": [
-                "server",
-                "--buildDrafts",
-                "--buildFuture",
-                "--bind=0.0.0.0",
-                "--baseURL=http://localhost:1313",
-                "--port",
-                "1313",
-                "--noTimes"
-            ],
-            "isBackground": true,
-            "presentation": {
-                "reveal": "always",
-                "panel": "dedicated"
-            },
-            // THIS is what launches your Ubuntu Firefox
-            "serverReadyAction": {
-                "pattern": "Web Server is available at",
-                "uriFormat": "%s",
-                "action": "openExternally"
-            },
-            "problemMatcher": [
-                {
-                    "owner": "hugo",
-                    "fileLocation": [
-                        "relative",
-                        "${workspaceFolder}"
-                    ],
-                    "pattern": {
-                        "regexp": "^Error: (.*): (.*):(\\d+):(\\d+): (.*)$",
-                        "file": 2,
-                        "line": 3,
-                        "column": 4,
-                        "message": 5
-                    },
-                    "background": {
-                        "activeOnStart": false,
-                        "beginsPattern": "^Start building .*",
-                        "endsPattern": "^"
-                    }
-                }
-            ],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            }
+          "owner": "hugo",
+          "fileLocation": [
+            "relative",
+            "${workspaceFolder}"
+          ],
+          "pattern": {
+            "regexp": "^ERROR.*\"([^\"]+):(\\d+):(\\d+)\":\\s*(.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          },
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "^Start building",
+            "endsPattern": "^Web Server is available at"
+          }
         }
-    ]
+      ]
+    },
+    {
+      "label": "Browser: Open Host Browser",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "-c",
+        "if [ -n \"${BROWSER:-}\" ]; then \"$BROWSER\" http://localhost:1313; elif command -v cmd.exe >/dev/null 2>&1; then cmd.exe /c start \"\" http://localhost:1313; elif command -v xdg-open >/dev/null 2>&1; then xdg-open http://localhost:1313; elif command -v open >/dev/null 2>&1; then open http://localhost:1313; else echo 'Open http://localhost:1313 in your browser'; fi"
+      ],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Browser: Open IDE Simple Browser",
+      "type": "shell",
+      "command": "true",
+      "args": [
+        "${input:openSimpleBrowser}"
+      ],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "close": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Serve Site (Host Browser)",
+      "dependsOn": [
+        "Hugo: Start Server",
+        "Browser: Open Host Browser"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Serve Site (IDE Simple Browser)",
+      "dependsOn": [
+        "Hugo: Start Server",
+        "Browser: Open IDE Simple Browser"
+      ],
+      "dependsOrder": "sequence",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Production Site (nix build)",
+      "type": "shell",
+      "command": "nix",
+      "args": [
+        "build",
+        "-L"
+      ],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run All Checks (nix flake check)",
+      "type": "shell",
+      "command": "nix",
+      "args": [
+        "flake",
+        "check",
+        "-L"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Spellcheck Markdown (cSpell)",
+      "type": "shell",
+      "command": "nix",
+      "args": [
+        "run",
+        ".#spellcheck"
+      ],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check Internal Links (lychee)",
+      "type": "shell",
+      "command": "nix",
+      "args": [
+        "run",
+        ".#linkcheck"
+      ],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "openSimpleBrowser",
+      "type": "command",
+      "command": "simpleBrowser.show",
+      "args": [
+        "http://localhost:1313"
+      ]
+    }
+  ]
 }

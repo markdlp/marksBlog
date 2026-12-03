@@ -3,30 +3,38 @@ ignorePaths: []
 dictionaryDefinitions: []
 dictionaries: []
 words:
+  - Borromean
+  - Lacan
+  - Peireus
+  - Veselago
   - atoi
   - autorun
-  - bierner
-  - budparr
-  - devcontainers
+  - blowfish
+  - convo
+  - delaportas
+  - devshell
+  - direnv
   - disp
-  - dpkg
-  - eamodio
-  - edgedevtools
-  - emojisense
   - envp
-  - esbenp
+  - foolprooooof
   - fprintf
-  - johnpapa
   - katex
-  - lhci
+  - linkcheck
+  - lychee
+  - metamaterial
   - metamaterials
+  - nixpkgs
   - souldn't
+  - spellcheck
   - stdlib
   - stockouts
+  - subsubheading
+  - subsubsubheading
   - syms
-  - tamasfe
   - textrm
+  - themesdir
+  - unnotice
   - vertica
-  - yzhang
+  - wideband
 ignoreWords: []
 import: []

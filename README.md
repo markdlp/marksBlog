@@ -2,89 +2,69 @@
 
 My personal blog site hosted at [delaportas.se](https://delaportas.se/).
 
-This repository hosts the source files for my site. It is built using [Hugo](https://gohugo.io/) (Extended) with the [Blowfish](https://blowfish.page/) theme, hosted via GitHub Pages, and proxied through Cloudflare.
+This repository hosts the source files for my site. It is built using [Hugo](https://gohugo.io/) with the [Blowfish](https://blowfish.page/) theme, packaged and isolated with [Nix Flakes](https://nixos.wiki/wiki/Flakes), deployed via GitHub Actions Pages, and proxied through Cloudflare.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Static Site Generator:** [Hugo](https://gohugo.io/) (Extended edition)
-- **Theme:** [Blowfish](https://github.com/nunocoracao/blowfish) (managed as a Git submodule in `themes/blowfish`)
-- **Development Environments:**
-  - [Nix Flakes](https://nixos.wiki/wiki/Flakes) (isolated and reproducible shell)
-  - [VS Code Dev Containers](https://code.visualstudio.com/docs/devcontainers/containers) / Docker
-- **Tooling & Quality:** Node.js, [cSpell](https://cspell.org/) (code spell checker), VS Code tasks & debuggers
-- **Hosting & CI/CD:** GitHub Actions -> GitHub Pages (`gh-pages` branch) -> Cloudflare CDN
+- **Static Site Generator:** [Hugo](https://gohugo.io/) (pinned in [`flake.lock`](./flake.lock))
+- **Theme:** [Blowfish](https://github.com/nunocoracao/blowfish) (pinned as a Nix flake input in [`flake.nix`](./flake.nix))
+- **Packaging & Environment:** [Nix Flakes](https://nixos.wiki/wiki/Flakes) (`devShell`, reproducible `nix build`, `nix run` apps, and `nix flake check`)
+- **Tooling & Quality:** Node.js, [cSpell](https://cspell.org/) (spell checker), [lychee](https://lychee.cli.rs/) (offline internal link checker), Antigravity IDE / VS Code tasks
+- **Hosting & CI/CD:** GitHub Actions (Nix) -> GitHub Pages -> Cloudflare CDN
 
 ---
 
-## 📥 1. Pulling / Cloning the Repository
+## 📥 1. Cloning the Repository
 
-Because the site uses the Blowfish theme as a Git submodule in `themes/blowfish`, you must clone the repository recursively.
-
-### Clone with Submodules (Recommended)
+All dependencies — including the Blowfish theme — are managed by Nix, so no Git submodules are required:
 
 ```bash
-git clone --recurse-submodules https://github.com/markdlp/marksBlog.git
+git clone https://github.com/markdlp/marksBlog.git
 cd marksBlog
-```
-
-### If Already Cloned Without Submodules
-
-If you cloned without the `--recurse-submodules` flag, initialize and fetch the submodule:
-
-```bash
-git submodule update --init --recursive
-```
-
-### Pulling and Updating Submodules
-
-To pull the latest updates for both the repository and submodules:
-
-```bash
-git pull --recurse-submodules
-# Or pull upstream changes for the theme submodule directly:
-git submodule update --remote --merge
 ```
 
 ---
 
 ## ⚙️ 2. Environment Setup
 
-Choose the setup method that best fits your workflow:
+Ensure [Nix](https://nixos.org/) is installed with flakes enabled.
 
-### Option A: Nix Flakes (Recommended for reproducible local dev)
+### Quick Start (Zero-Setup Commands)
 
-A [`flake.nix`](./flake.nix) is provided to spin up an isolated development shell with Hugo Extended, Node.js, GitHub CLI (`gh`), and Microsoft Edge:
+You can run the site, build it, or run all checks directly without entering a shell first:
 
-1. Ensure [Nix](https://nixos.org/) is installed with flakes enabled.
-2. Enter the development shell:
-   ```bash
-   nix develop
-   ```
-   > [!NOTE]
-   > The Nix shell configures `NPM_CONFIG_PREFIX` to `$PWD/.npm-global` so that any locally installed npm tools stay isolated within this repository.
+```bash
+nix run              # Start the local Hugo server on http://localhost:1313 (alias: nix run .#serve)
+nix build            # Build the minified production site into ./result
+nix flake check      # Run production build, cSpell, and internal link checks
+```
 
-### Option B: VS Code Dev Containers (Docker)
+### Interactive Development Shell
 
-If you use VS Code and Docker, a ready-to-use container is defined in [`.devcontainer/`](./.devcontainer/):
+For interactive CLI work (e.g., `hugo new`, `cspell`, `node`, `gh`), enter the isolated Nix shell:
 
-1. Install the **Dev Containers** extension in VS Code.
-2. Open the project folder in VS Code.
-3. Click **Reopen in Container** when prompted (or open the Command Palette with `F1` and choose `Dev Containers: Reopen in Container`).
-4. The container automatically installs Oh My Zsh, Powerlevel10k, development dependencies, Microsoft Edge, and recommended VS Code extensions.
-5. Ports `1313` (Hugo web server) and `9222` (remote browser debugging) are forwarded automatically.
+```bash
+nix develop
+```
 
-### Option C: Manual / Host Installation
+> [!NOTE]
+> The Nix shell exports `HUGO_THEMESDIR` pointing to the pinned Blowfish theme in the Nix store and sets `NPM_CONFIG_PREFIX` to `$PWD/.cache/npm-global` so local npm tools stay isolated from your host.
 
-If you prefer installing tools directly on your host system:
+### Updating Dependencies
 
-1. Install **Hugo Extended** (v0.141.0 or newer recommended):
-   ```bash
-   hugo version
-   # Ensure the output contains '+extended'
-   ```
-2. (Optional) Install **Node.js** (v20+ or v24+) if you want to run cSpell or other npm-based utilities.
+To update Hugo, Node.js, and tooling from `nixpkgs`:
+
+```bash
+nix flake update nixpkgs
+```
+
+To upgrade Blowfish, bump the tag in [`flake.nix`](./flake.nix) and run:
+
+```bash
+nix flake update blowfish
+```
 
 ---
 
@@ -92,81 +72,64 @@ If you prefer installing tools directly on your host system:
 
 ### Local Development Server (Live Preview)
 
-Run the local Hugo development server with drafts and future posts enabled:
+Start the local Hugo server with drafts, future posts, and live reload enabled:
 
 ```bash
+nix run .#serve
+# Or inside `nix develop`:
 hugo server -D
 ```
 
-Or with full options matching the VS Code configuration:
+Navigate to [`http://localhost:1313`](http://localhost:1313) in your browser.
 
-```bash
-hugo server --buildDrafts --buildFuture --bind=0.0.0.0 --baseURL=http://localhost:1313 --port 1313
-```
+### Antigravity IDE / VS Code Integration
 
-Navigate to [`http://localhost:1313`](http://localhost:1313) in your browser. Live reloading is enabled automatically.
+Preconfigured tasks in [`.vscode/tasks.json`](./.vscode/tasks.json) wrap Nix directly so they work out of the box without `direnv` or global host installs:
 
-#### Using VS Code Tasks
-- Press `Ctrl+Shift+B` (or run `Tasks: Run Build Task`) to trigger the preconfigured **start server** task from [`.vscode/tasks.json`](./.vscode/tasks.json), which launches Hugo and opens your browser when the server is ready.
+- **`Ctrl+Shift+B` — `Serve Site (Host Browser)`:** Starts `nix run .#serve` and opens `http://localhost:1313` in your default host browser once Hugo is ready.
+- **`Tasks: Run Build Task` -> `Serve Site (IDE Simple Browser)`:** Starts `nix run .#serve` and opens `http://localhost:1313` in an integrated IDE Simple Browser tab.
+- **`Tasks: Run Build Task` -> `Build Production Site (nix build)`:** Builds the production site into `./result`.
+- **`Tasks: Run Test Task` -> `Run All Checks (nix flake check)`:** Runs the full build, spellcheck, and link check suite.
 
 ### Production Build
 
-Generate the production-ready static assets into the `public/` directory:
+Generate the reproducible, minified static site into `./result`:
 
 ```bash
-hugo --gc --minify
+nix build
 ```
-
-- `--gc`: Runs garbage collection on unused cached assets.
-- `--minify`: Minifies HTML, XML, CSS, and JS output for optimal load times.
 
 ---
 
 ## 🧪 4. Testing & Verification
 
-Before submitting changes or pushing to `master`, run the following verification steps:
-
-### 1. Build Verification
-Confirm the static generation completes without errors:
+Before pushing changes or opening a pull request, run the full hermetic check suite:
 
 ```bash
-hugo --gc --minify
+nix flake check -L
 ```
 
-### 2. Spell Checking
-Run cSpell across all Markdown files to catch spelling errors against the project dictionary ([`cspell.config.yaml`](./cspell.config.yaml)):
+This runs three checks inside the Nix sandbox:
 
-```bash
-npx cspell "**/*.md"
-```
+1. **Production Build (`checks.site`):** Verifies `hugo --gc --minify` completes cleanly.
+2. **Spell Checking (`checks.cspell`):** Runs `cspell` across all Markdown files using [`cspell.config.yaml`](./cspell.config.yaml). You can also run it standalone with `nix run .#spellcheck`.
+3. **Internal Link Check (`checks.links`):** Runs `lychee --offline` over the built site to catch missing assets or broken internal links. You can also run it standalone with `nix run .#linkcheck`.
 
 To whitelist domain-specific words or acronyms, add them to the `words` list in [`cspell.config.yaml`](./cspell.config.yaml).
-
-### 3. Broken Link / Crawl Verification
-While the local server is running (`http://localhost:1313`), crawl the site using `wget` to verify there are no broken links (404s):
-
-```bash
-wget --spider -r -nd -nv -l 5 http://localhost:1313
-```
-
-### 4. Browser Debugging (VS Code)
-Under the **Run and Debug** view (`Ctrl+Shift+D`), use the configured profiles:
-- **Launch Site (Host Browser):** Starts the Hugo server and launches your default browser.
-- **Debug Edge (Headless):** Starts the Hugo server and launches a headless Microsoft Edge debugging session on port `9222`.
 
 ---
 
 ## 🚢 5. CI/CD & Deployment
 
-Deployment is fully automated through [GitHub Actions](.github/workflows/gh-pages.yml):
+CI and deployment are automated through [GitHub Actions](.github/workflows/gh-pages.yml):
 
-- **Trigger:** Pushes to the `master` branch.
+- **Triggers:** Pull requests targeting `master`, pushes to `master`, and manual `workflow_dispatch`.
 - **Workflow:**
-  1. Checks out repository and submodules recursively.
-  2. Sets up Hugo Extended (`latest`).
-  3. Builds the site with `--gc --minify` and `HUGO_ENV=production`.
-  4. Publishes `public/` to the `gh-pages` branch with the `cname: delaportas.se` setting.
-- **DNS / CDN:** Cloudflare proxies requests to GitHub Pages with SSL/TLS encryption and caching.
+  1. Installs Nix (`DeterminateSystems/determinate-nix-action`) with GitHub Actions caching (`DeterminateSystems/magic-nix-cache-action`).
+  2. Runs `nix flake check -L` (build, cSpell, and internal link check) — gating deployment on `master`.
+  3. Builds the production site via `nix build -L`.
+  4. On `master` (or manual dispatch), publishes the site via official GitHub Actions Pages (`actions/upload-pages-artifact` + `actions/deploy-pages`).
+- **Pages & DNS:** Configure **Settings -> Pages -> Source** to **GitHub Actions** with custom domain `delaportas.se`; Cloudflare proxies requests with SSL/TLS and caching.
 
 ---
 

@@ -17,3 +17,9 @@ hugo.linux
 /.hugo_build.lock
 
 # End of https://www.toptal.com/developers/gitignore/api/hugo
+
+### Nix & Local Tool Caches ###
+/result
+/result-*
+/.cache/
+/.npm-global/
