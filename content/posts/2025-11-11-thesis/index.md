@@ -1,6 +1,8 @@
 ---
 title: "thesis"
 date: 2025-11-11
+slug: "thesis"
+aliases: ["/posts/1762868674199-thesis/"]
 draft: false
 description: "a description"
 tags: ["example", "tag"]

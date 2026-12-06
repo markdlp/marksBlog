@@ -1,6 +1,7 @@
 ---
 title: "A Random Experience"
 date: 2024-12-25
+slug: "a-random-experience"
 draft: true
 description: "a description"
 tags: ["example", "tag"]

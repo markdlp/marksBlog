@@ -1,6 +1,8 @@
 ---
 title: "First Time Dipping my Toes into AI"
 date: 2025-04-03
+slug: "first-time-dipping-my-toes-into-ai"
+aliases: ["/posts/1743682591214-hello-ai/"]
 draft: false
 description: "I this post I try and implement an AI powered smart reordering system to learn how to programmatically manipulate basic AI functionality"
 tags: ["AI", "101"]

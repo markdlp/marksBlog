@@ -1,6 +1,7 @@
 ---
 title: "To Learn to Accept Someone"
 date: 2024-12-25
+slug: "to-learn-to-accept-someone"
 draft: true
 description: "a description"
 tags: ["example", "tag"]

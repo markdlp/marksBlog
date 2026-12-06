@@ -1,6 +1,7 @@
 ---
 title: "MMAs"
 date: 2024-11-15T14:03:39Z
+slug: "mmas"
 draft: true
 ---
 {{< katex >}}

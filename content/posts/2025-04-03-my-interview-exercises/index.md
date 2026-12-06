@@ -1,6 +1,7 @@
 ---
 title: "My Interview Exercises"
 date: 2025-04-03
+slug: "my-interview-exercises"
 draft: true
 description: "As I'm ~struggling~ trying to find a job opportunity I have landed a few interviews and as I'm trying to make up my time for lost jobs I learn!"
 tags: ["job", "interview"]

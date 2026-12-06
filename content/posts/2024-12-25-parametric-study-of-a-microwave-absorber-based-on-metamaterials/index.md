@@ -1,6 +1,7 @@
 ---
 title: "Parametric Study of a Microwave Absorber Based on Metamaterials"
 date: 2024-12-25
+slug: "parametric-study-of-a-microwave-absorber-based-on-metamaterials"
 draft: true
 description: "a description"
 tags: ["em", "university"]

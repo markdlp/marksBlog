@@ -1,6 +1,7 @@
 ---
 title: "The Calamity of Peireus Harbour"
 date: 2024-12-25
+slug: "the-calamity-of-peireus-harbour"
 draft: true
 description: "a description"
 tags: ["example", "tag"]

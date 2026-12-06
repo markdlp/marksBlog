@@ -1,6 +1,7 @@
 ---
 title: "Understanding Object Petit α"
 date: 2024-12-25
+slug: "understanding-object-petit-a"
 draft: true
 description: "a description"
 tags: ["philosophy", "psychology"]
