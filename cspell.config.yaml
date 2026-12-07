@@ -4,6 +4,7 @@ dictionaryDefinitions: []
 dictionaries: []
 words:
   - Borromean
+  - Floquet
   - Lacan
   - Peireus
   - Veselago
@@ -15,7 +16,7 @@ words:
   - delaportas
   - devshell
   - direnv
-  - disp
+  - electromagnetics
   - envp
   - foolprooooof
   - fprintf
@@ -25,7 +26,9 @@ words:
   - lychee
   - metamaterial
   - metamaterials
+  - metallization
   - mmas
+  - narrowband
   - nixpkgs
   - souldn't
   - spellcheck
@@ -33,11 +36,8 @@ words:
   - stockouts
   - subsubheading
   - subsubsubheading
-  - syms
-  - textrm
   - themesdir
   - unnotice
-  - vertica
   - wideband
 ignoreWords: []
 import: []
