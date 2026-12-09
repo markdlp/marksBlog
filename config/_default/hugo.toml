@@ -3,7 +3,7 @@ theme = "blowfish" # UNCOMMENT THIS LINE
 baseURL = "https://delaportas.se/"
 defaultContentLanguage = "en"
 
-# pluralizeListTitles = "true" # hugo function useful for non-english languages, find out more in  https://gohugo.io/getting-started/configuration/#pluralizelisttitles
+pluralizeListTitles = false # prevent English pluralization rules on Greek list titles
 
 enableRobotsTXT = true
 summaryLength = 0

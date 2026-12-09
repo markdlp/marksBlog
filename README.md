@@ -95,22 +95,38 @@ Preconfigured tasks in [`.vscode/tasks.json`](./.vscode/tasks.json) wrap Nix dir
 
 ### Creating a New Post
 
-Pass just the title to the `new-post` Nix app — it generates a date-prefixed bundle at `content/posts/YYYY-MM-DD-<slug>/index.md` with a clean `/posts/<slug>/` URL and full Blowfish frontmatter from [`archetypes/default.md`](./archetypes/default.md):
+Pass a title to the `new-post` Nix app — it generates a date-prefixed bundle at `content/posts/[<subdir>/]YYYY-MM-DD-<slug>/index[.el].md` with clean URLs and full Blowfish frontmatter from [`archetypes/default.md`](./archetypes/default.md) (or another archetype via `--kind`):
 
 ```bash
+# Standalone English post -> content/posts/YYYY-MM-DD-my-first-take-on-ai/index.md
 nix run .#new-post -- "My First Take on AI"
+
+# Bilingual post (EN + EL sharing the same bundle assets)
+nix run .#new-post -- --bilingual "My Bilingual Post"
+
+# Next entry in any series (auto-sets series_order and groups under content/posts/<series-slug>/)
+nix run .#new-post -- --series "Reclaiming the City" --bilingual --kind media "Part 3 Title"
 ```
 
 If you omit the title, it prompts interactively. Optional flags:
 
-- `--image <path>` / `-i <path>`: Copy a custom image into the bundle as `featured.<ext>` (otherwise the site-wide `defaultFeaturedImage` fallback is used).
-- `--slug <slug>` / `-s <slug>`: Override the generated URL slug.
-- `--date <YYYY-MM-DD>` / `-d <YYYY-MM-DD>`: Override the folder date prefix.
-- `--open` / `--no-open`: Control opening `index.md` in your IDE/editor (opens automatically in VS Code / Antigravity IDE terminals).
+- `-l, --lang <en|el|both>`: Choose which language file(s) to create (`en` -> `index.md`, `el` -> `index.el.md`, `both` -> both; default: `en`).
+- `-b, --bilingual`: Shorthand for `--lang both`.
+- `--el-title <title>`: Set the Greek title in `index.el.md` (defaults to the main title).
+- `--series <name>`: Set `series: ["<name>"]`, auto-increment `series_order` across existing posts, and group under `content/posts/<series-slug>/` unless `--dir` or `--flat` is passed.
+- `--el-series <name>`: Set a localized Greek series name in `index.el.md` (defaults to `--series`).
+- `--series-order <N>`: Override the auto-calculated `series_order`.
+- `--dir <subdir>`: Place the bundle inside `content/posts/<subdir>/` (works for both standalone and series posts).
+- `--flat`: Keep the bundle directly under `content/posts/` even when `--series` is set.
+- `-k, --kind <archetype>`: Use a specific archetype under `archetypes/` (e.g., `media` for Blowfish photo/video/diagram starters).
+- `-i, --image <path>`: Copy a custom image into the bundle as `featured.<ext>` (otherwise the site-wide `defaultFeaturedImage` fallback is used).
+- `-s, --slug <slug>`: Override the generated URL slug.
+- `-d, --date <YYYY-MM-DD>`: Override the folder date prefix and frontmatter date.
+- `-o, --open` / `--no-open`: Control opening created file(s) in your IDE/editor (opens automatically in VS Code / Antigravity IDE terminals).
 
-You can also create a post directly from the IDE via **`Tasks: Run Task` -> `New Post`**, or manually inside `nix develop` with `hugo new content posts/YYYY-MM-DD-my-post/index.md`.
+You can also create a post directly from the IDE via **`Tasks: Run Task` -> `New Post`**, **`New Bilingual Post (EN + EL)`**, or **`New Series Post`**, or manually inside `nix develop` with `hugo new content posts/YYYY-MM-DD-my-post/index.md`.
 
-New posts start with `draft: true` so they appear in the local dev server (`nix run .#serve`) but stay hidden from production until you set `draft: false`.
+New posts start with `draft: true` so they appear in the local dev server (`nix run .#serve`) but stay hidden from production until you set `draft: false`. Bilingual bundles store `index.md` (English, served at `/posts/...`) and `index.el.md` (Greek, served at `/el/posts/...`) in the same folder so both translations share bundled images automatically.
 
 ### Production Build
 

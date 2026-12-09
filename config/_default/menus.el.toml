@@ -1,0 +1,22 @@
+# -- Κύριο Μενού --
+# Το κύριο μενού εμφανίζεται στην κεφαλίδα στο επάνω μέρος της σελίδας.
+
+[[main]]
+name = "Άρθρα"
+pageRef = "posts"
+weight = 10
+
+[[main]]
+name = "Σειρές"
+pageRef = "series"
+weight = 20
+
+# -- Μενού Υποσέλιδου --
+#[[footer]]
+#name = "Ετικέτες"
+#pageRef = "tags"
+#weight = 10
+#[[footer]]
+#name = "Κατηγορίες"
+#pageRef = "categories"
+#weight = 20

@@ -1,0 +1,114 @@
+global:
+  language: "EL"
+
+article:
+  anchor_label: "Άγκυρα"
+  date: "{{ .Date }}"
+  date_updated: "Ενημερώθηκε: {{ .Date }}"
+  draft: "Πρόχειρο"
+  edit_title: "Επεξεργασία περιεχομένου"
+  reading_time:
+    one: "{{ .Count }} λεπτό"
+    other: "{{ .Count }} λεπτά"
+  reading_time_title: "Χρόνος ανάγνωσης"
+  table_of_contents: "Περιεχόμενα"
+  word_count:
+    one: "{{ .Count }} λέξη"
+    other: "{{ .Count }} λέξεις"
+  views:
+    one: "{{ .Count }} προβολή"
+    other: "{{ .Count }} προβολές"
+  likes:
+    one: "{{ .Count }} μου αρέσει"
+    other: "{{ .Count }} μου αρέσει"
+  part_of_series: "Αυτό το άρθρο αποτελεί μέρος μιας σειράς."
+  part: "Μέρος"
+  this_article: "Αυτό το άρθρο"
+  related_articles: "Σχετικά"
+  reply_by_email: "Απάντηση μέσω email"
+  reply_to: "Απάντηση στο {{ .Title }}"
+  zen_mode_title:
+    enable: "Ενεργοποίηση λειτουργίας ανάγνωσης"
+    disable: "Απενεργοποίηση λειτουργίας ανάγνωσης"
+
+a11y:
+  title: "Ρυθμίσεις προσβασιμότητας"
+  disable_blur: "Απενεργοποίηση θολώματος"
+  disable_images: "Απενεργοποίηση εικόνας φόντου"
+  show_link_underline: "Υπογράμμιση συνδέσμων"
+  font_size: "Μέγεθος γραμματοσειράς"
+
+author:
+  byline_title: "Συγγραφέας"
+
+code:
+  copy: "Αντιγραφή"
+  copied: "Αντιγράφηκε"
+
+error:
+  404_title: "Η σελίδα δεν βρέθηκε :confused:"
+  404_error: "Σφάλμα 404"
+  404_description: "Φαίνεται ότι η σελίδα που ζητήσατε δεν υπάρχει."
+  404_home: "Επιστροφή στην αρχική"
+
+footer:
+  dark_appearance: "Εναλλαγή σε σκούρο θέμα"
+  light_appearance: "Εναλλαγή σε φωτεινό θέμα"
+  powered_by: "Με την υποστήριξη των {{ .Hugo }} &amp; {{ .Theme }}"
+
+list:
+  externalurl_title: "Σύνδεσμος προς εξωτερικό ιστότοπο"
+  no_articles: "Δεν υπάρχουν ακόμη άρθρα εδώ."
+
+nav:
+  close_menu: "Κλείσιμο μενού"
+  footer_menu: "Μενού υποσέλιδου"
+  main_menu: "Κύριο μενού"
+  mobile_menu: "Μενού κινητού"
+  scroll_to_top_title: "Επιστροφή στην κορυφή"
+  skip_to_main: "Μετάβαση στο κύριο περιεχόμενο"
+  toggle_submenu: "Εναλλαγή υπομενού"
+
+search:
+  open_button_title: "Αναζήτηση (/ ή ⌘K)"
+  close_button_title: "Κλείσιμο (Esc)"
+  input_placeholder: "Αναζήτηση"
+
+sharing:
+  email: "Αποστολή μέσω email"
+  facebook: "Κοινοποίηση στο Facebook"
+  line: "Κοινοποίηση στο LINE"
+  linkedin: "Κοινοποίηση στο LinkedIn"
+  pinterest: "Καρφίτσωμα στο Pinterest"
+  reddit: "Υποβολή στο Reddit"
+  twitter: "Κοινοποίηση στο X / Twitter"
+  bluesky: "Δημοσίευση στο Bluesky"
+  whatsapp: "Κοινοποίηση στο WhatsApp"
+  telegram: "Κοινοποίηση στο Telegram"
+  mastodon: "Κοινοποίηση στο Mastodon"
+
+shortcode:
+  recent_articles: "Πρόσφατα"
+
+recent:
+  show_more: "Περισσότερα"
+
+admonition:
+  abstract: "Περίληψη"
+  bug: "Σφάλμα"
+  caution: "Προσοχή"
+  danger: "Κίνδυνος"
+  example: "Παράδειγμα"
+  failure: "Αποτυχία"
+  important: "Σημαντικό"
+  info: "Πληροφορία"
+  note: "Σημείωση"
+  question: "Ερώτηση"
+  quote: "Παράθεση"
+  success: "Επιτυχία"
+  tip: "Συμβουλή"
+  todo: "Προς υλοποίηση"
+  warning: "Προειδοποίηση"
+
+kofi:
+  support_me: "Υποστήριξέ με"

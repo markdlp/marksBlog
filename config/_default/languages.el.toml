@@ -1,0 +1,31 @@
+disabled = false
+locale = "el"
+label = "Ελληνικά"
+weight = 2
+title = "markdlp"
+
+[params]
+  displayName = "Ελληνικά"
+  isoCode = "el"
+  rtl = false
+  dateFormat = ":date_long"
+  # logo = "img/logo.png"
+  # secondaryLogo = "img/secondary-logo.png"
+  description = "Το Ιστολόγιό μου"
+  copyright = ""
+
+[params.author]
+  name = "Μάρκος Δελαπόρτας"
+  email = "markos.de.la.portas@gmail.com"
+  image = "img/author.jpg"
+  imageQuality = 96
+  headline = "προσωπικό ιστολόγιο"
+  bio = "Φοιτητής ΗΜΜΥ"
+  links = [
+    { email = "mailto:markos.de.la.portas@gmail.com" },
+    { link = "https://rxresu.me/markdlp/resume" },
+    { github = "https://github.com/markdlp" },
+    { instagram = "https://www.instagram.com/markos_delaportas/" },
+    { linkedin = "https://www.linkedin.com/in/markos-delaportas-485590164" },
+    { spotify = "https://open.spotify.com/user/11134946787" },
+  ]

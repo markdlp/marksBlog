@@ -14,6 +14,11 @@
 name = "Blog"
 pageRef = "posts"
 weight = 10
+
+[[main]]
+name = "Series"
+pageRef = "series"
+weight = 20
 #[[main]]
 #name = "Parent"
 #weight = 20

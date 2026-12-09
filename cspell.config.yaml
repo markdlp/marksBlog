@@ -1,5 +1,6 @@
 version: "0.2"
-ignorePaths: []
+ignorePaths:
+  - "**/*.el.md"
 dictionaryDefinitions: []
 dictionaries: []
 words:
@@ -39,5 +40,20 @@ words:
   - themesdir
   - unnotice
   - wideband
+  - Pereus
+  - Pyrrhus
+  - lastmod
+  - NTUA
+  - ELSTAT
+  - OASA
+  - Eurostat
+  - Crowdsourced
+  - AMOB
+  - Kifissos
+  - Micromobility
+  - GTFS
+  - Diavgeia
+  - geospatial
+  - truthing
 ignoreWords: []
 import: []
